@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Krikbuzz Live — real-time cricket match centre with AI
 
 Krikbuzz Live is a full-stack, mobile-first cricket match centre. It includes a persistent demo match, a synthetic ball simulator, a REST API, a replay-capable WebSocket hub, fan predictions, a leaderboard, realtime chat, and an optional LLM adapter for commentary, moderation, and question-intent classification.
@@ -87,11 +88,58 @@ Install these before running the project:
 Open PowerShell in the repository folder. The backend commands below assume the current directory is `krikbuzz-live`.
 
 ### Step 1 — create and activate a virtual environment
+=======
+# Krikbuzz Live — AI-powered real-time cricket match centre
+
+A full-stack live cricket match-centre project built with React, TypeScript, FastAPI, SQLite and WebSockets.
+
+> **Repository status:** This repository currently contains the project landing README. The application source tree has not yet been uploaded. Use the steps below to add the contents of the project ZIP. Do not assume the project is runnable from this GitHub repository until `backend/`, `frontend/` and `docs/` appear in its root.
+
+## Project features
+
+- React + TypeScript + Vite mobile-first web client
+- FastAPI backend with SQLite persistence
+- JWT authentication and fan/admin roles
+- Persistent ball-by-ball feed with sequence numbers
+- WebSocket live broadcast and reconnect replay
+- Always-running demo match simulator (match ID: `demo`)
+- Over predictions, scoring and leaderboard
+- Realtime fan chat with rate limiting and moderation
+- Ask the Match with stored-data-grounded answers
+- Configurable LLM integration for commentary, moderation and Q&A
+
+## Add the full project source
+
+1. Download `Krikbuzz_Live_Full_Stack_Project.zip` from the ChatGPT conversation where it was generated.
+2. Extract the ZIP on your Windows computer.
+3. Install Git for Windows if `git --version` is not recognized.
+4. Open PowerShell in the extracted `krikbuzz-live` folder.
+5. Run:
+
+```powershell
+git init
+git branch -M main
+git remote add origin https://github.com/GuneeshDua252005/Krikbuzz-live-cricket-match-with-AI.git
+git pull origin main --allow-unrelated-histories
+git add .
+git commit -m "feat: add complete Krikbuzz Live full-stack source"
+git push -u origin main
+```
+
+If Git says that `origin` already exists, use `git remote set-url origin https://github.com/GuneeshDua252005/Krikbuzz-live-cricket-match-with-AI.git` instead of `git remote add origin ...`.
+
+If Git reports that there is nothing to commit, check that you opened PowerShell in the extracted project root and that `backend/`, `frontend/`, `docs/` and `.github/` are present.
+
+## Local setup
+
+### Backend (Windows PowerShell)
+>>>>>>> b6171783859bb811259402d7dd67fefa5271499f
 
 ```powershell
 cd backend
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+<<<<<<< HEAD
 ```
 
 If PowerShell blocks activation in the current terminal, use this terminal-only policy and activate again:
@@ -150,6 +198,14 @@ The simulator emits its first ball immediately after startup and continues at th
 ## 6. Run the frontend
 
 Keep the backend terminal running. Open a second PowerShell terminal at the repository root:
+=======
+Copy-Item .env.example .env
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+### Frontend (second terminal)
+>>>>>>> b6171783859bb811259402d7dd67fefa5271499f
 
 ```powershell
 cd frontend
@@ -254,35 +310,20 @@ python -m pytest -q
 
 The included tests check salted password hashing, ordered sequence assignment, replay queries, prediction settlement, and the lock-after-first-delivery rule.
 
-## 12. Upload this project to GitHub
+## 12. GitHub Repository
 
-### Option A — GitHub website (no Git installation required)
+The Krikbuzz Live project is maintained in the following GitHub repository:
 
-1. Sign in to [GitHub](https://github.com/).
-2. Select **New repository**.
-3. Name it `krikbuzz-live` and choose Public or Private according to your assignment requirements.
-4. Do not add a second README if you are uploading this complete repository with its existing README.
-5. Create the repository.
-6. On the empty repository page, choose **Add file → Upload files**.
-7. Extract the downloaded project ZIP on your computer. Drag the *contents* of the `krikbuzz-live` folder into the upload area, preserving the `backend`, `frontend`, `docs`, and `scripts` folders.
-8. Confirm that `.env` files with real secrets and local database files are not included. The repository contains `.env.example` templates only.
-9. Enter a commit message such as `Add Krikbuzz Live full-stack match centre` and select **Commit changes**.
+[https://github.com/GuneeshDua252005/Krikbuzz-live-cricket-match-with-AI](https://github.com/GuneeshDua252005/Krikbuzz-live-cricket-match-with-AI)
 
-### Option B — Git from PowerShell
-
-Run these commands from the repository root after creating an empty repository on GitHub. Replace the remote URL with your own repository URL.
+To obtain the source code:
 
 ```powershell
-git init
-git add .
-git status
-git commit -m "Add Krikbuzz Live full-stack match centre"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/krikbuzz-live.git
-git push -u origin main
+git clone https://github.com/GuneeshDua252005/Krikbuzz-live-cricket-match-with-AI.git
+cd Krikbuzz-live-cricket-match-with-AI
 ```
 
-Review `git status` before committing. Never commit `.env`, API keys, JWT secrets, SQLite files, virtual environments, or `node_modules`.
+Review `.gitignore` before committing future changes. Never commit `.env` files containing actual secrets, API keys, JWT credentials, local databases, virtual environments, or `node_modules`.
 
 ## 13. Deploying and scaling beyond the demo
 
@@ -302,3 +343,22 @@ Before real public use, also add:
 ## 14. Known boundaries
 
 This is a complete runnable full-stack assignment starter, not a claim of a production-scale cricket platform. It satisfies the core local demo flows and persistence contract. The synthetic simulator, single-process WebSocket hub, local fallback moderation, and omitted PWA/push/voice/innings-summary features are explicit boundaries described above.
+
+Open http://localhost:5173 for the client and http://localhost:8000/docs for the API documentation.
+
+## Documentation
+
+- `docs/CODE_WALKTHROUGH.md` — architecture and execution walkthrough
+- `docs/SOURCE_LINE_GUIDE.md` — source-file and line-range explanations
+- `docs/API_REFERENCE.md` — API contract and examples
+
+## Security and implementation notes
+
+- Set strong local values for `JWT_SECRET` and `ADMIN_PASSWORD` in `backend/.env`.
+- Add provider API credentials only to local `.env` files; never commit them.
+- The WebSocket hub in this version is single-process; Redis multi-instance fan-out is not implemented.
+- AI provider functionality requires the configured API key; local deterministic fallbacks are available.
+- The full Vite production build has not yet been independently verified in the authoring environment.
+- Configure strong local values for `JWT_SECRET` and `ADMIN_PASSWORD` in `backend/.env`.
+- Keep provider API credentials in local environment files and never commit actual secrets.
+- The full Vite production build has not yet been independently verified.
