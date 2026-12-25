@@ -22,11 +22,6 @@ services:
         value: "10080"
       - key: DATABASE_PATH
         value: ./krikbuzz.db
-      - key: CORS_ORIGINS
-        fromService:
-          type: web
-          name: krikbuzz-live-demo-web
-          envVarKey: RENDER_EXTERNAL_URL
       - key: ADMIN_EMAIL
         value: admin@krikbuzz.local
       - key: ADMIN_PASSWORD
