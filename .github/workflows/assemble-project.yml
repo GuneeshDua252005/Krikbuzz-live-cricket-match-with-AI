@@ -25,7 +25,7 @@ jobs:
             exit 0
           fi
           test -f archive-parts/part-01.b64
-          test -f archive-parts/part-09.b64
+          test -f archive-parts/part-10.b64
           cat archive-parts/part-*.b64 | tr -d '\r\n ' | base64 --decode > /tmp/krikbuzz-source.tar.xz
           echo "265aafbf97df795883a75ed565cbaae799048169372d173473e9cc53861c0729  /tmp/krikbuzz-source.tar.xz" | sha256sum --check
           mkdir -p /tmp/krikbuzz-source
