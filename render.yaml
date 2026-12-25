@@ -1,0 +1,52 @@
+# Render Blueprint for Krikbuzz Live.
+# Creates a public FastAPI API and a Vite static frontend from this repository.
+# The free API service uses ephemeral storage: demo accounts, predictions, chat,
+# and match history can reset whenever Render restarts or redeploys the service.
+
+services:
+  - type: web
+    name: krikbuzz-live-demo-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE_MINUTES
+        value: "10080"
+      - key: DATABASE_PATH
+        value: ./krikbuzz.db
+      - key: CORS_ORIGINS
+        fromService:
+          type: web
+          name: krikbuzz-live-demo-web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ADMIN_EMAIL
+        value: admin@krikbuzz.local
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Krikbuzz Admin
+      - key: SIMULATOR_INTERVAL_SECONDS
+        value: "2.5"
+      - key: SIMULATOR_MAX_OVERS
+        value: "20"
+
+  - type: web
+    name: krikbuzz-live-demo-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: krikbuzz-live-demo-api
+          envVarKey: RENDER_EXTERNAL_URL
